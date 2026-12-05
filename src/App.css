@@ -1,31 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-* {
-  box-sizing: border-box;
-}
-
-:root {
-  font-family: 'Inter', sans-serif;
-  color: #f4f5ff;
-  background: #070914;
-  font-synthesis: none;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 15% 10%, rgba(74, 80, 220, 0.19), transparent 40%),
-    radial-gradient(ellipse at 85% 80%, rgba(127, 55, 210, 0.16), transparent 42%),
-    #070914;
-}
-
-button, input {
-  font: inherit;
-}
-
 .app {
   min-height: 100vh;
   padding: 55px 6%;
@@ -33,141 +6,141 @@ button, input {
   overflow: hidden;
 }
 
-/* Космическое свечение */
-
-.app::before {
-  content: "";
-  position: fixed;
-  width: 450px;
-  height: 450px;
-  top: -200px;
-  right: 10%;
-  background: #5b5cf6;
-  filter: blur(180px);
-  opacity: 0.15;
-  pointer-events: none;
+.header,
+.workspace,
+.donation-section,
+.footer {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
 }
-
-.app::after {
-  content: "";
-  position: fixed;
-  width: 400px;
-  height: 400px;
-  bottom: -200px;
-  left: 5%;
-  background: #a855f7;
-  filter: blur(170px);
-  opacity: 0.12;
-  pointer-events: none;
-}
-
-/* Верхняя часть */
 
 .header {
-  max-width: 1200px;
-  margin: 0 auto 55px;
+  margin-bottom: 42px;
   position: relative;
   z-index: 1;
 }
 
+.brand-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a5aefb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #818cf8;
+  box-shadow: 0 0 14px #818cf8;
+}
 
 .header h1 {
-  font-size: clamp(30px, 4vw, 46px);
+  font-size: clamp(32px, 4vw, 48px);
   font-weight: 800;
   letter-spacing: -1.8px;
-  line-height: 1.3;
-  padding-bottom: 5px;
+  line-height: 1.2;
   margin: 0 0 14px;
-  width: fit-content;
-  background: linear-gradient(
-    100deg,
-    #ffffff 5%,
-    #a5b4fc 45%,
-    #c084fc 85%
-  );
+  color: #fff;
+}
+
+.header h1 span {
+  background: linear-gradient(100deg, #a5b4fc, #c084fc);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-
-.header p {
+.header > p {
   color: #a1a8c2;
   font-size: 15px;
   line-height: 1.6;
   margin: 0;
 }
 
-/* Рабочая область */
-
 .workspace {
   display: grid;
   grid-template-columns: 370px minmax(0, 1fr);
-  gap: 25px;
-  max-width: 1200px;
-  margin: 0 auto;
+  gap: 24px;
+  align-items: stretch;
   position: relative;
   z-index: 1;
-  align-items: stretch;
 }
 
-/* Стеклянные панели */
-
 .panel {
+  min-width: 0;
   background: linear-gradient(
     145deg,
-    rgba(27, 33, 59, 0.88),
-    rgba(15, 19, 38, 0.92)
+    rgba(27, 33, 59, 0.92),
+    rgba(15, 19, 38, 0.96)
   );
   border: 1px solid rgba(154, 164, 255, 0.16);
   border-radius: 22px;
   padding: 30px;
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(22px);
-  transition: border-color 0.3s, transform 0.3s;
 }
 
-.panel:hover {
-  border-color: rgba(139, 150, 255, 0.32);
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
 }
 
-/* Заголовки панелей */
+.section-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(129, 140, 248, 0.15);
+  color: #a5b4fc;
+  font-size: 22px;
+}
 
-.panel h2 {
+.section-heading h2,
+.preview-heading h2 {
+  margin: 0 0 5px;
   color: #f4f5ff;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  margin: 0 0 27px;
+  font-size: 20px;
 }
 
-/* Поля */
+.section-heading p,
+.preview-heading p {
+  color: #929bb9;
+  font-size: 12px;
+  margin: 0;
+}
 
 .field {
-  margin-top: 24px;
+  margin-top: 23px;
 }
 
 .field label {
   display: block;
-  margin-bottom: 11px;
+  margin-bottom: 10px;
   color: #c5cbe3;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.3px;
 }
 
 .field input {
   width: 100%;
-  padding: 16px;
+  min-height: 52px;
+  padding: 14px;
   border-radius: 12px;
   border: 1px solid #343d60;
   background: rgba(7, 11, 27, 0.8);
-  color: #ffffff;
+  color: white;
   font-size: 14px;
   outline: none;
-  transition: all 0.25s ease;
+  transition: 0.25s ease;
 }
 
 .field input::placeholder {
@@ -176,19 +149,51 @@ button, input {
 
 .field input:focus {
   border-color: #818cf8;
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.13),
-              0 0 20px rgba(99, 102, 241, 0.12);
-  background: rgba(13, 18, 40, 0.95);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.13);
 }
 
-/* Кнопка */
+.generation-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #929bb9;
+  font-size: 12px;
+  margin-top: 26px;
+  min-height: 18px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #667085;
+  flex-shrink: 0;
+}
+
+.status-dot.loading {
+  background: #fbbf24;
+  box-shadow: 0 0 10px #fbbf24;
+  animation: pulse 1s infinite;
+}
+
+.status-dot.ready {
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+
+.error-message {
+  color: #fca5a5;
+  font-size: 12px;
+}
 
 .generate-button {
-  position: relative;
-  overflow: hidden;
   width: 100%;
-  margin-top: 32px;
-  padding: 16px;
+  min-height: 54px;
+  margin-top: 22px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 13px;
   background: linear-gradient(105deg, #5965ed, #8054ed, #a34fe8);
@@ -197,77 +202,71 @@ button, input {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 8px 28px rgba(105, 83, 237, 0.28);
-  transition: all 0.25s ease;
+  transition: 0.25s ease;
 }
 
-.generate-button:hover {
+.generate-button span {
+  font-size: 19px;
+  margin-right: 9px;
+}
+
+.generate-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 35px rgba(117, 91, 255, 0.42);
   filter: brightness(1.12);
 }
 
-.generate-button:active {
+.generate-button:active:not(:disabled) {
   transform: scale(0.98);
 }
 
-/* Предпросмотр */
+.generate-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
 
-.preview {
-  min-height: 440px;
+.button-hint {
+  text-align: center;
+  color: #7d87a7;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+
+.preview-panel {
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-heading {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #aeb5d0;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.preview-badge {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: rgba(129, 140, 248, 0.12);
+  color: #a5b4fc;
+  font-size: 11px;
+}
+
+.preview-badge.active {
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
 }
 
 .preview-content {
   width: 100%;
-  max-width: 500px;
-}
-
-.preview-content h2 {
-  color: #f5f5ff;
-  font-size: 23px;
-  margin-bottom: 12px;
-}
-
-.preview-content > p {
-  color: #a2abc7;
-  font-size: 14px;
-}
-
-/* Макет документа */
-
-.document-placeholder {
-  margin-top: 30px;
-  padding: 42px 25px;
-  border: 1px solid rgba(139, 150, 255, 0.25);
-  border-radius: 16px;
-  background:
-    linear-gradient(145deg, rgba(36, 44, 78, 0.8), rgba(15, 20, 42, 0.95));
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
-  transition: transform 0.3s ease;
-}
-
-.document-placeholder:hover {
-  transform: translateY(-3px);
-}
-
-.document-placeholder h2 {
-  font-size: 32px;
-  font-weight: 800;
-  margin: 0 0 15px;
-  background: linear-gradient(90deg, #8ea2ff, #d0a0ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.document-placeholder p {
-  color: #c2c9e4;
-  font-size: 14px;
-  line-height: 1.7;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 13px;
+  background: rgba(7, 11, 27, 0.4);
 }
 
 .pdf-preview {
@@ -286,37 +285,253 @@ button, input {
   object-fit: contain;
 }
 
-/* Адаптация */
+/* Блок поддержки */
 
-@media (max-width: 850px) {
+.donation-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  margin-top: 28px;
+  padding: 30px;
+  border-radius: 22px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  background: linear-gradient(
+    120deg,
+    rgba(20, 83, 45, 0.32),
+    rgba(15, 35, 34, 0.8)
+  );
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.donation-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+  font-size: 23px;
+}
+
+.donation-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.donation-label {
+  color: #4ade80;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.donation-text h2 {
+  color: #dcfce7;
+  font-size: 21px;
+  margin: 9px 0;
+}
+
+.donation-text > p {
+  color: #a7c9b2;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 600px;
+}
+
+.donation-payment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding: 15px 17px;
+  border-radius: 13px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(74, 222, 128, 0.15);
+}
+
+.donation-payment > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.payment-bank {
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.payment-number {
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.copy-button {
+  padding: 11px 15px;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  border-radius: 9px;
+  background: rgba(74, 222, 128, 0.12);
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.copy-button:hover {
+  background: rgba(74, 222, 128, 0.22);
+}
+
+.donation-note {
+  display: block;
+  color: #6eaa83;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.footer {
+  padding: 35px 0 10px;
+  text-align: center;
+  color: #68718e;
+  font-size: 11px;
+}
+
+/* Планшеты */
+
+@media (max-width: 900px) {
   .app {
-    padding: 35px 20px;
-  }
-
-  .header {
-    margin-bottom: 35px;
+    padding: 40px 24px;
   }
 
   .workspace {
     grid-template-columns: 1fr;
   }
 
-  .panel {
-    padding: 24px;
+  .preview-panel {
+    min-height: 450px;
   }
 }
 
-@media (max-width: 480px) {
+/* Телефоны */
+
+@media (max-width: 550px) {
   .app {
-    padding: 28px 15px;
+    padding: 28px 14px;
+  }
+
+  .header {
+    margin-bottom: 27px;
+  }
+
+  .brand-label {
+    margin-bottom: 17px;
   }
 
   .header h1 {
-    letter-spacing: -1px;
+    font-size: 32px;
+    letter-spacing: -1.2px;
+  }
+
+  .header > p {
+    font-size: 13px;
+  }
+
+  .workspace {
+    gap: 16px;
   }
 
   .panel {
-    padding: 20px;
+    padding: 21px 17px;
     border-radius: 17px;
+  }
+
+  .section-heading {
+    margin-bottom: 23px;
+  }
+
+  .field {
+    margin-top: 20px;
+  }
+
+  .field input {
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  .preview-panel {
+    min-height: 360px;
+  }
+
+  .preview-heading {
+    align-items: flex-start;
+  }
+
+  .donation-section {
+    gap: 13px;
+    margin-top: 18px;
+    padding: 21px 16px;
+    border-radius: 17px;
+  }
+
+  .donation-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .donation-text h2 {
+    font-size: 18px;
+  }
+
+  .donation-text > p {
+    font-size: 12px;
+  }
+
+  .donation-payment {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .copy-button {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .payment-number {
+    font-size: 16px;
+  }
+
+  .footer {
+    padding-top: 25px;
+  }
+
+  
+}
+
+.top-donation {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 18px;
+  padding: 10px 15px;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.07);
+  color: #86efac;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 550px) {
+  .top-donation {
+    font-size: 11px;
+    padding: 9px 11px;
   }
 }
