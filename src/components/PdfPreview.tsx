@@ -73,48 +73,15 @@ function PdfPreview({ fileUrl }: PdfPreviewProps) {
   }, [fileUrl]);
 
 
+  
   return (
     <div className="pdf-preview">
       <div style={{ position: "relative" }}>
-        <canvas
-          ref={canvasRef}
-          onMouseMove={(event) => {
-            const canvas = canvasRef.current;
-            if (!canvas) return;
-
-            const rect = canvas.getBoundingClientRect();
-
-            const scaleX = canvas.width / rect.width;
-            const scaleY = canvas.height / rect.height;
-
-            const x = (event.clientX - rect.left) * scaleX / 1.2;
-            const y = (rect.bottom - event.clientY) * scaleY / 1.2;
-
-            setCoordinates({
-              x: Math.round(x),
-              y: Math.round(y),
-            });
-          }}
-        />
-
-        <div
-          style={{
-            position: "absolute",
-            bottom: "10px",
-            left: "10px",
-            background: "rgba(0, 0, 0, 0.8)",
-            color: "white",
-            padding: "8px 12px",
-            borderRadius: "8px",
-            fontSize: "13px",
-            pointerEvents: "none",
-          }}
-        >
-          X: {coordinates.x} | Y: {coordinates.y}
-        </div>
+        <canvas ref={canvasRef} />
       </div>
     </div>
   );
+
 
 }
 
