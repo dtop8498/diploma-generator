@@ -5,7 +5,17 @@ import PdfPreview from "./components/PdfPreview";
 import "./App.css";
 
 
+
+let lastSoundTime = 0;
+
 function playSuccessChime() {
+  const now = Date.now();
+
+  // Не чаще одного звука в 10 секунд
+  if (now - lastSoundTime < 10000) return;
+
+  lastSoundTime = now;
+
   const sounds = [
     "/hallelujah.mp3",
     "/victory.mp3",
@@ -21,6 +31,7 @@ function playSuccessChime() {
     console.error("Не удалось воспроизвести звук:", error);
   });
 }
+
 
 
 function App() {
