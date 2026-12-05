@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
@@ -12,7 +12,6 @@ interface PdfPreviewProps {
 
 function PdfPreview({ fileUrl }: PdfPreviewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [coordinates, setCoordinates] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     let cancelled = false;
