@@ -177,7 +177,7 @@ export async function generatePdf(name: string, score: string) {
 });
 
   const scoreX = scoreBox.x + (scoreBox.width - scoreWidth) / 2;
-  const scoreY = scoreBox.y + (scoreBox.height - scoreHeight) / 2 - 0.5;
+  const scoreY = scoreBox.y + (scoreBox.height - scoreHeight) / 2 + 0.5;
 
   drawSpacedText(
     page,
